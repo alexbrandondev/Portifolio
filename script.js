@@ -5,6 +5,9 @@ const navLinks = document.querySelectorAll('.site-nav a');
 const revealItems = document.querySelectorAll('.reveal');
 const counters = document.querySelectorAll('.counter');
 const cursorGlow = document.querySelector('.cursor-glow');
+const DEFAULT_PREVIEW_IMAGE_SRC = 'assets/demo_foto.jpg';
+const DEFAULT_VIDEO_SRC = 'assets/video/DEMOS.mp4';
+const FALLBACK_VIDEO_SRC = 'assets/videos/DEMOS.mp4';
 const form = document.getElementById('contactForm');
 const feedback = document.getElementById('formFeedback');
 
@@ -14,6 +17,26 @@ const escapeXml = (value) => String(value)
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&apos;');
+
+
+const toAbsoluteUrl = (src) => new URL(src, document.baseURI).href;
+
+const resetMediaElement = (element) => {
+  if (!element) return;
+  try { element.pause?.(); } catch (_) {}
+  element.removeAttribute('src');
+  element.querySelectorAll('source').forEach((source) => source.removeAttribute('src'));
+  if (typeof element.load === 'function') {
+    try { element.load(); } catch (_) {}
+  }
+};
+
+const setElementVisible = (element, visible) => {
+  if (!element) return;
+  element.hidden = !visible;
+  element.style.display = visible ? 'block' : 'none';
+};
+
 
 const svgPreview = ({ title, subtitle, gradientA = '#31403a', gradientB = '#8dc483', accent = '#e0bf89', kind = 'image' }) => {
   const icon = kind === 'video'
@@ -49,14 +72,24 @@ const svgPreview = ({ title, subtitle, gradientA = '#31403a', gradientB = '#8dc4
 // Fill generated previews
 const previewImages = document.querySelectorAll('[data-preview-kind]');
 previewImages.forEach((img) => {
-  img.src = svgPreview({
-    title: img.dataset.previewTitle || 'Projeto',
-    subtitle: img.dataset.previewSubtitle || 'Visual ampliado',
-    gradientA: img.dataset.gradientA || '#31403a',
-    gradientB: img.dataset.gradientB || '#8dc483',
-    accent: img.dataset.accent || '#e0bf89',
-    kind: img.dataset.previewKind || 'image',
-  });
+  const title = img.dataset.previewTitle || 'Projeto';
+  const subtitle = img.dataset.previewSubtitle || 'Visual ampliado';
+  const gradientA = img.dataset.gradientA || '#31403a';
+  const gradientB = img.dataset.gradientB || '#8dc483';
+  const accent = img.dataset.accent || '#e0bf89';
+
+  img.src = DEFAULT_PREVIEW_IMAGE_SRC;
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = svgPreview({
+      title,
+      subtitle,
+      gradientA,
+      gradientB,
+      accent,
+      kind: img.dataset.previewKind || 'image',
+    });
+  };
 });
 
 if (menuToggle && siteNav) {
@@ -195,8 +228,10 @@ const renderModal = () => {
   modalCounter.textContent = `${currentIndex + 1} / ${items.length}`;
 
   if (type === 'video') {
-    modalImage.hidden = true;
-    modalVideo.hidden = false;
+    setElementVisible(modalImage, false);
+    setElementVisible(modalVideo, true);
+    modalVideo.controls = true;
+    modalVideo.preload = 'metadata';
     modalVideo.poster = svgPreview({
       title: previewTitle,
       subtitle: previewSubtitle,
@@ -205,31 +240,41 @@ const renderModal = () => {
       accent,
       kind: 'video',
     });
-    const src = trigger.dataset.mediaSrc || '';
-    if (modalVideo.src !== new URL(src, document.baseURI).href) {
-      modalVideo.src = src;
+
+    const requestedSrc = trigger.dataset.mediaSrc || DEFAULT_VIDEO_SRC;
+    const absoluteRequestedSrc = toAbsoluteUrl(requestedSrc);
+    const absoluteCurrentSrc = modalVideo.dataset.currentSrc || '';
+
+    const sourceChanged = absoluteCurrentSrc !== absoluteRequestedSrc;
+
+    if (sourceChanged) {
+      resetMediaElement(modalVideo);
+      modalVideo.src = requestedSrc;
+      modalVideo.dataset.currentSrc = absoluteRequestedSrc;
       modalVideo.load();
+      modalVideo.currentTime = 0;
     }
     modalVideo.onloadedmetadata = () => {
       const width = modalVideo.videoWidth || 16;
       const height = modalVideo.videoHeight || 9;
       setAspect(`${width} / ${height}`);
     };
+    modalVideo.onerror = () => {
+      const fallbackSrc = absoluteRequestedSrc === toAbsoluteUrl(FALLBACK_VIDEO_SRC) ? DEFAULT_VIDEO_SRC : FALLBACK_VIDEO_SRC;
+      const absoluteFallbackSrc = toAbsoluteUrl(fallbackSrc);
+      if (modalVideo.dataset.currentSrc === absoluteFallbackSrc) return;
+      resetMediaElement(modalVideo);
+      modalVideo.src = fallbackSrc;
+      modalVideo.dataset.currentSrc = absoluteFallbackSrc;
+      modalVideo.load();
+    };
   } else {
-    modalVideo.pause();
-    modalVideo.removeAttribute('src');
-    modalVideo.load();
-    modalVideo.hidden = true;
-    modalImage.hidden = false;
+    resetMediaElement(modalVideo);
+    modalVideo.dataset.currentSrc = '';
+    setElementVisible(modalVideo, false);
+    setElementVisible(modalImage, true);
     modalImage.alt = title;
-    modalImage.src = trigger.dataset.mediaSrc || svgPreview({
-      title: previewTitle,
-      subtitle: previewSubtitle,
-      gradientA,
-      gradientB,
-      accent,
-      kind: 'image',
-    });
+    modalImage.src = trigger.dataset.mediaSrc || DEFAULT_PREVIEW_IMAGE_SRC;
   }
 };
 
@@ -242,13 +287,15 @@ const openModal = (trigger) => {
   document.body.classList.add('modal-open');
   modalClose?.focus();
 };
-
 const closeModal = () => {
   if (!modal) return;
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('modal-open');
-  if (modalVideo) modalVideo.pause();
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (modalVideo) {
+    modalVideo.pause();
+    modalVideo.currentTime = 0;
+  }
 };
 
 const goPrev = () => {
