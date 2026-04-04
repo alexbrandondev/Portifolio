@@ -1,174 +1,121 @@
 <!DOCTYPE html>
-    <html lang="pt-BR">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="description" content="Fotos — portfólio de Álex Brandon." />
-      <title>Fotos</title>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-      <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-      <div class="cursor-glow" aria-hidden="true"></div>
-
-      <header class="site-header" id="topo">
-        <div class="container header-inner">
-          <a class="brand" href="index.html" aria-label="Voltar para a página inicial">
-            <span class="brand-text">ÁLEX BRANDON</span>
-          </a>
-
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-            <a href="index.html">Início</a>
-            <a href="projetos.html">Projetos</a>
-            <a href="fotos.html" class="active">Fotos</a>
-            <a href="index.html#contato">Contato</a>
-          </nav>
-
-          <a class="btn btn-primary desktop-cta" href="projetos.html">Ver projetos</a>
-        </div>
-      </header>
-
-      <main>
-        <section class="page-hero">
-          <div class="container page-hero-grid">
-            <article class="card page-hero-copy reveal">
-              <p class="eyebrow">GALERIA • FOTOS</p>
-              <h1>Fotos</h1>
-              <p>Pré-visualizações em 4:5. Clique em qualquer cartão para abrir a mídia ampliada.</p>
-              <div class="page-hero-actions">
-                <a class="btn btn-primary" href="projetos.html#fotos">Voltar para projetos</a>
-                <a class="btn btn-ghost" href="index.html">Início</a>
-              </div>
-            </article>
-
-            <article class="card page-hero-aside reveal delay-1">
-              <p class="eyebrow">PRONTO PARA EDITAR</p>
-              <h2 class="section-title left">Troque os arquivos pelos seus e o layout continua funcionando.</h2>
-              <p class="muted" style="margin-top: 16px;">Os vídeos usam paths preparados em <strong>assets/videos</strong>. As imagens ampliadas usam o próprio preview até você ligar arquivos reais.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section section-shell" id="fotos">
-          <div class="container">
-            <div class="section-head reveal">
-              <div>
-                <p class="eyebrow">GALERIA</p>
-                <h2 class="section-title">6 prévias em 4:5</h2>
-              </div>
-              <a class="btn btn-ghost" href="projetos.html#fotos">Ver tudo no hub</a>
-            </div>
-
-            <div class="preview-grid media-strip media-strip--static">
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Retrato 01" data-media-description="Clique para ampliar o retrato em maior tamanho." data-media-aspect="4 / 5" data-preview-title="Retrato 01" data-preview-subtitle="Retrato pessoal" data-gradient-a="#324b35" data-gradient-b="#9fcb8e" data-accent="#e9d9a7" aria-label="Abrir Retrato 01">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Retrato 01" data-image-subtitle="Retrato pessoal" data-gradient-a="#324b35" data-gradient-b="#9fcb8e" data-accent="#e9d9a7" alt="Retrato 01" />
-  </span>
-  <span class="preview-meta">
-    <h3>Retrato 01</h3>
-    <p>Retrato pessoal</p>
-
-  </span>
-</button>
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Evento 02" data-media-description="Registro de momento, público e contexto." data-media-aspect="4 / 5" data-preview-title="Evento 02" data-preview-subtitle="Cobertura" data-gradient-a="#243e52" data-gradient-b="#8ac0ca" data-accent="#c7d9f1" aria-label="Abrir Evento 02">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Evento 02" data-image-subtitle="Cobertura" data-gradient-a="#243e52" data-gradient-b="#8ac0ca" data-accent="#c7d9f1" alt="Evento 02" />
-  </span>
-  <span class="preview-meta">
-    <h3>Evento 02</h3>
-    <p>Cobertura</p>
-
-  </span>
-</button>
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Bastidor 03" data-media-description="Imagem de bastidores e processo criativo." data-media-aspect="4 / 5" data-preview-title="Bastidor 03" data-preview-subtitle="Making of" data-gradient-a="#5c452d" data-gradient-b="#d8b16b" data-accent="#f2e3c7" aria-label="Abrir Bastidor 03">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Bastidor 03" data-image-subtitle="Making of" data-gradient-a="#5c452d" data-gradient-b="#d8b16b" data-accent="#f2e3c7" alt="Bastidor 03" />
-  </span>
-  <span class="preview-meta">
-    <h3>Bastidor 03</h3>
-    <p>Making of</p>
-
-  </span>
-</button>
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Paisagem 04" data-media-description="Foto de apoio com composição limpa." data-media-aspect="4 / 5" data-preview-title="Paisagem 04" data-preview-subtitle="Ambiente" data-gradient-a="#38473a" data-gradient-b="#b7d2a5" data-accent="#f4f8f0" aria-label="Abrir Paisagem 04">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Paisagem 04" data-image-subtitle="Ambiente" data-gradient-a="#38473a" data-gradient-b="#b7d2a5" data-accent="#f4f8f0" alt="Paisagem 04" />
-  </span>
-  <span class="preview-meta">
-    <h3>Paisagem 04</h3>
-    <p>Ambiente</p>
-
-  </span>
-</button>
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Detalhe 05" data-media-description="Pequeno recorte para leitura estética." data-media-aspect="4 / 5" data-preview-title="Detalhe 05" data-preview-subtitle="Close visual" data-gradient-a="#4b334d" data-gradient-b="#cb84cf" data-accent="#f3d7a6" aria-label="Abrir Detalhe 05">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Detalhe 05" data-image-subtitle="Close visual" data-gradient-a="#4b334d" data-gradient-b="#cb84cf" data-accent="#f3d7a6" alt="Detalhe 05" />
-  </span>
-  <span class="preview-meta">
-    <h3>Detalhe 05</h3>
-    <p>Close visual</p>
-
-  </span>
-</button>
-
-<button class="card preview-card reveal" type="button" data-project-trigger data-media-type="image" data-media-title="Arquitetura 06" data-media-description="Imagem com linhas e forma para composição." data-media-aspect="4 / 5" data-preview-title="Arquitetura 06" data-preview-subtitle="Cena urbana" data-gradient-a="#315356" data-gradient-b="#8ac0ca" data-accent="#e0bf89" aria-label="Abrir Arquitetura 06">
-  <span class="preview-media">
-    <img data-generated-image data-image-title="Arquitetura 06" data-image-subtitle="Cena urbana" data-gradient-a="#315356" data-gradient-b="#8ac0ca" data-accent="#e0bf89" alt="Arquitetura 06" />
-  </span>
-  <span class="preview-meta">
-    <h3>Arquitetura 06</h3>
-    <p>Cena urbana</p>
-
-  </span>
-</button>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <div class="footer-brand">
-            <span class="brand-mark small">AB</span>
-            <strong>Álex Brandon</strong>
-          </div>
-          <p>Página dedicada a fotos.</p>
-          <a class="btn btn-ghost" href="#topo">Voltar ao topo</a>
-        </div>
-      </footer>
-
-      <div class="project-modal" data-project-modal aria-hidden="true">
-        <div class="project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-          <div class="project-modal__media" data-project-modal-media>
-            <img data-project-modal-image alt="" />
-            <video data-project-modal-video controls playsinline preload="metadata" hidden></video>
-          </div>
-          <div class="project-modal__content">
-            <div class="project-modal__header">
-              <div>
-                <p class="eyebrow">VISUALIZAÇÃO AMPLIADA</p>
-                <h3 id="projectModalTitle" data-project-modal-title>Projeto</h3>
-              </div>
-              <button class="project-modal__close" type="button" data-project-modal-close aria-label="Fechar visualização">✕</button>
-            </div>
-            <p data-project-modal-description></p>
-          </div>
-        </div>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Álex Brandon — Fotos" />
+  <title>Álex Brandon — Fotos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Voltar para a página inicial"><span class="brand-text">ÁLEX BRANDON</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="videos.html">Vídeos</a><a href="design.html">Design</a><a href="fotos.html" class="active">Fotos</a><a href="index.html#contato">Contato</a></nav>
+      <a class="btn btn-primary desktop-cta" href="index.html#contato">Falar comigo</a>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <article class="card page-hero-copy reveal">
+          <p class="eyebrow">FOTOS</p>
+          <h1>Fotos</h1>
+          <p>Galeria organizada para visualização ampliada e leitura rápida no celular.</p>
+          <div class="page-hero-actions"><a class="btn btn-primary" href="fotos.html">Ver todos</a><a class="btn btn-ghost" href="projetos.html">Voltar aos projetos</a></div>
+        </article>
+        <article class="card page-hero-aside reveal delay-1"><p class="eyebrow">MOBILE</p><h2 class="section-title left">Em blocos de 3 na tela pequena, sem virar slide.</h2><p class="muted" style="margin-top: 16px;">A visualização ampliada continua com swipe entre as 6 prévias desta página.</p></article>
       </div>
-
-      <script src="script.js"></script>
-    </body>
-    </html>
+    </section>
+    <section class="section"><div class="container"><div class="media-grid">
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="0" data-media-type="image" data-media-title="Foto 01" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 01" data-preview-subtitle="Clique para ampliar" data-gradient-a="#324b35" data-gradient-b="#9fcb8e" data-accent="#e9d9a7" aria-label="Abrir Foto 01">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 01" data-preview-subtitle="Clique para ampliar" data-gradient-a="#324b35" data-gradient-b="#9fcb8e" data-accent="#e9d9a7" alt="Foto 01" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 01</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button>
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="1" data-media-type="image" data-media-title="Foto 02" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 02" data-preview-subtitle="Clique para ampliar" data-gradient-a="#243e52" data-gradient-b="#8ac0ca" data-accent="#c7d9f1" aria-label="Abrir Foto 02">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 02" data-preview-subtitle="Clique para ampliar" data-gradient-a="#243e52" data-gradient-b="#8ac0ca" data-accent="#c7d9f1" alt="Foto 02" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 02</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button>
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="2" data-media-type="image" data-media-title="Foto 03" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 03" data-preview-subtitle="Clique para ampliar" data-gradient-a="#5c452d" data-gradient-b="#d8b16b" data-accent="#f2e3c7" aria-label="Abrir Foto 03">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 03" data-preview-subtitle="Clique para ampliar" data-gradient-a="#5c452d" data-gradient-b="#d8b16b" data-accent="#f2e3c7" alt="Foto 03" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 03</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button>
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="3" data-media-type="image" data-media-title="Foto 04" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 04" data-preview-subtitle="Clique para ampliar" data-gradient-a="#38473a" data-gradient-b="#b7d2a5" data-accent="#f4f8f0" aria-label="Abrir Foto 04">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 04" data-preview-subtitle="Clique para ampliar" data-gradient-a="#38473a" data-gradient-b="#b7d2a5" data-accent="#f4f8f0" alt="Foto 04" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 04</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button>
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="4" data-media-type="image" data-media-title="Foto 05" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 05" data-preview-subtitle="Clique para ampliar" data-gradient-a="#4b334d" data-gradient-b="#cb84cf" data-accent="#f3d7a6" aria-label="Abrir Foto 05">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 05" data-preview-subtitle="Clique para ampliar" data-gradient-a="#4b334d" data-gradient-b="#cb84cf" data-accent="#f3d7a6" alt="Foto 05" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 05</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button>
+    <button class="card preview-card reveal" type="button" data-gallery-trigger data-gallery-group="fotos" data-gallery-index="5" data-media-type="image" data-media-title="Foto 06" data-media-description="Clique para ampliar" data-media-aspect="4 / 5" data-preview-title="Foto 06" data-preview-subtitle="Clique para ampliar" data-gradient-a="#315356" data-gradient-b="#8ac0ca" data-accent="#e0bf89" aria-label="Abrir Foto 06">
+      <span class="preview-visual">
+        <img data-preview-kind="image" data-preview-title="Foto 06" data-preview-subtitle="Clique para ampliar" data-gradient-a="#315356" data-gradient-b="#8ac0ca" data-accent="#e0bf89" alt="Foto 06" />
+      </span>
+      <span class="preview-meta">
+        <p class="eyebrow">Foto 06</p>
+        <p>Clique para ampliar</p>
+      </span>
+    </button></div></div></section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-mark small">AB</span><strong>Álex Brandon</strong></div>
+      <p>Página pensada para vídeo, design e fotografia com visualização ampliada e navegação por toque.</p>
+      <a class="btn btn-ghost" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+  <div class="project-modal gallery-modal" data-gallery-modal aria-hidden="true">
+    <div class="gallery-modal__panel" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+      <div class="gallery-modal__media" data-gallery-modal-media>
+        <button class="gallery-modal__nav gallery-modal__prev" type="button" data-gallery-modal-prev aria-label="Anterior">‹</button>
+        <button class="gallery-modal__nav gallery-modal__next" type="button" data-gallery-modal-next aria-label="Próximo">›</button>
+        <span class="gallery-modal__counter" data-gallery-modal-counter>1 / 1</span>
+        <img data-gallery-modal-image alt="" />
+        <video data-gallery-modal-video controls playsinline preload="metadata" hidden></video>
+      </div>
+      <div class="gallery-modal__content">
+        <div class="gallery-modal__header">
+          <div>
+            <p class="eyebrow">VISUALIZAÇÃO AMPLIADA</p>
+            <h3 id="galleryModalTitle" data-gallery-modal-title>Projeto</h3>
+          </div>
+          <button class="gallery-modal__close" type="button" data-gallery-modal-close aria-label="Fechar visualização">✕</button>
+        </div>
+        <p data-gallery-modal-description></p>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

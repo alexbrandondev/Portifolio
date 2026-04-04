@@ -1,3 +1,4 @@
+
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 const navLinks = document.querySelectorAll('.site-nav a');
@@ -14,47 +15,48 @@ const escapeXml = (value) => String(value)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&apos;');
 
-const buildSvgDataUri = ({
-  title,
-  subtitle,
-  gradientA = '#31403a',
-  gradientB = '#8dc483',
-  accent = '#e0bf89',
-}) => {
+const svgPreview = ({ title, subtitle, gradientA = '#31403a', gradientB = '#8dc483', accent = '#e0bf89', kind = 'image' }) => {
+  const icon = kind === 'video'
+    ? '<circle cx="1280" cy="180" r="110" fill="rgba(255,255,255,.18)"/><path d="M1245 135l115 45-115 45z" fill="#fff"/>'
+    : '<rect x="1210" y="104" width="180" height="150" rx="30" fill="rgba(255,255,255,.18)"/><circle cx="1290" cy="184" r="32" fill="#fff"/>';
   const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="${escapeXml(title)}">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="${escapeXml(title)}">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="${gradientA}" />
         <stop offset="55%" stop-color="${gradientB}" />
         <stop offset="100%" stop-color="${accent}" />
       </linearGradient>
-      <radialGradient id="glow" cx="30%" cy="22%" r="75%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity=".22" />
+      <radialGradient id="glow" cx="35%" cy="22%" r="72%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".28" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <rect width="1200" height="1500" fill="url(#bg)" />
-    <circle cx="980" cy="180" r="390" fill="url(#glow)" />
-    <circle cx="260" cy="1120" r="320" fill="#ffffff" fill-opacity=".08" />
-    <rect x="88" y="88" width="300" height="84" rx="24" fill="rgba(8,12,10,.28)" stroke="rgba(255,255,255,.16)" />
-    <text x="126" y="142" fill="white" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="5">${escapeXml(title.toUpperCase())}</text>
-    <text x="88" y="1030" fill="white" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">${escapeXml(title)}</text>
-    <text x="88" y="1096" fill="rgba(255,255,255,.9)" font-family="Inter, Arial, sans-serif" font-size="28">${escapeXml(subtitle)}</text>
-    <rect x="88" y="1146" width="250" height="72" rx="20" fill="rgba(10,14,11,.28)" stroke="rgba(255,255,255,.14)" />
-    <text x="130" y="1192" fill="rgba(255,255,255,.92)" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600">Prévia 4:5</text>
+    <rect width="800" height="1000" fill="url(#bg)" />
+    <circle cx="600" cy="110" r="320" fill="url(#glow)" />
+    <circle cx="210" cy="690" r="180" fill="#ffffff" fill-opacity=".08" />
+    ${icon}
+    <rect x="58" y="60" width="246" height="62" rx="20" fill="rgba(8,12,10,.35)" stroke="rgba(255,255,255,.16)" />
+    <text x="84" y="102" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">${escapeXml(kind.toUpperCase())}</text>
+    <text x="60" y="720" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800">${escapeXml(title)}</text>
+    <text x="60" y="780" fill="rgba(255,255,255,.92)" font-family="Inter, Arial, sans-serif" font-size="25">${escapeXml(subtitle)}</text>
+    <rect x="60" y="840" width="254" height="62" rx="18" fill="rgba(10,14,11,.28)" stroke="rgba(255,255,255,.14)" />
+    <text x="88" y="880" fill="rgba(255,255,255,.94)" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600">Prévia 4:5</text>
   </svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 };
 
-const generatedImages = document.querySelectorAll('[data-generated-image]');
-generatedImages.forEach((img) => {
-  const title = img.dataset.imageTitle || 'Projeto';
-  const subtitle = img.dataset.imageSubtitle || 'Visual ampliado';
-  const gradientA = img.dataset.gradientA || '#31403a';
-  const gradientB = img.dataset.gradientB || '#8dc483';
-  const accent = img.dataset.accent || '#e0bf89';
-  img.src = buildSvgDataUri({ title, subtitle, gradientA, gradientB, accent });
+// Fill generated previews
+const previewImages = document.querySelectorAll('[data-preview-kind]');
+previewImages.forEach((img) => {
+  img.src = svgPreview({
+    title: img.dataset.previewTitle || 'Projeto',
+    subtitle: img.dataset.previewSubtitle || 'Visual ampliado',
+    gradientA: img.dataset.gradientA || '#31403a',
+    gradientB: img.dataset.gradientB || '#8dc483',
+    accent: img.dataset.accent || '#e0bf89',
+    kind: img.dataset.previewKind || 'image',
+  });
 });
 
 if (menuToggle && siteNav) {
@@ -80,7 +82,6 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
     observer.unobserve(entry.target);
   });
 }, { threshold: 0.14 });
-
 revealItems.forEach((item) => revealObserver.observe(item));
 
 const animateCounter = (element) => {
@@ -94,7 +95,6 @@ const animateCounter = (element) => {
     element.textContent = Math.round(target * eased);
     if (progress < 1) requestAnimationFrame(tick);
   };
-
   requestAnimationFrame(tick);
 };
 
@@ -112,17 +112,14 @@ const sections = [...document.querySelectorAll('main section[id]')];
 const updateActiveLink = () => {
   const scrollPosition = window.scrollY + 140;
   let currentId = sections[0]?.id ?? 'home';
-
   sections.forEach((section) => {
     if (scrollPosition >= section.offsetTop) currentId = section.id;
   });
-
   navLinks.forEach((link) => {
     const active = link.getAttribute('href') === `#${currentId}`;
     link.classList.toggle('active', active);
   });
 };
-
 window.addEventListener('scroll', updateActiveLink, { passive: true });
 window.addEventListener('load', updateActiveLink);
 
@@ -142,24 +139,45 @@ if (form && feedback) {
   });
 }
 
-const modal = document.querySelector('[data-project-modal]');
-const modalMedia = modal?.querySelector('[data-project-modal-media]');
-const modalImage = modal?.querySelector('[data-project-modal-image]');
-const modalVideo = modal?.querySelector('[data-project-modal-video]');
-const modalTitle = modal?.querySelector('[data-project-modal-title]');
-const modalDescription = modal?.querySelector('[data-project-modal-description]');
-const modalClose = modal?.querySelector('[data-project-modal-close]');
-const mediaTriggers = document.querySelectorAll('[data-project-trigger]');
+// Modal + swipe across each gallery group
+const modal = document.querySelector('[data-gallery-modal]');
+const modalPanel = modal?.querySelector('.gallery-modal__panel');
+const modalMedia = modal?.querySelector('[data-gallery-modal-media]');
+const modalImage = modal?.querySelector('[data-gallery-modal-image]');
+const modalVideo = modal?.querySelector('[data-gallery-modal-video]');
+const modalTitle = modal?.querySelector('[data-gallery-modal-title]');
+const modalDescription = modal?.querySelector('[data-gallery-modal-description]');
+const modalClose = modal?.querySelector('[data-gallery-modal-close]');
+const modalPrev = modal?.querySelector('[data-gallery-modal-prev]');
+const modalNext = modal?.querySelector('[data-gallery-modal-next]');
+const modalCounter = modal?.querySelector('[data-gallery-modal-counter]');
+const triggers = [...document.querySelectorAll('[data-gallery-trigger]')];
 
-const applyMediaAspect = (value) => {
+const groups = new Map();
+triggers.forEach((trigger) => {
+  const group = trigger.dataset.galleryGroup || 'default';
+  if (!groups.has(group)) groups.set(group, []);
+  groups.get(group).push(trigger);
+});
+
+let currentGroup = null;
+let currentIndex = 0;
+let touchStartX = null;
+let touchStartY = null;
+
+const setAspect = (value) => {
   if (!modalMedia) return;
-  modalMedia.style.setProperty('--media-aspect', value || '4 / 5');
-  const portrait = /9\s*\/\s*16|3\s*\/\s*4|4\s*\/\s*5/.test(value || '');
+  modalMedia.style.setProperty('--modal-media-aspect', value || '4 / 5');
+  const portrait = /5\s*\/\s*4|9\s*\/\s*16|3\s*\/\s*4/.test(value || '');
   modalMedia.classList.toggle('is-portrait', portrait);
 };
 
-const openProjectModal = (trigger) => {
-  if (!modal || !modalMedia || !modalImage || !modalVideo || !modalTitle || !modalDescription) return;
+const getCurrentItems = () => groups.get(currentGroup) || [];
+
+const renderModal = () => {
+  const items = getCurrentItems();
+  const trigger = items[currentIndex];
+  if (!trigger || !modal || !modalMedia || !modalImage || !modalVideo || !modalTitle || !modalDescription) return;
 
   const type = trigger.dataset.mediaType || 'image';
   const title = trigger.dataset.mediaTitle || 'Visualização';
@@ -170,29 +188,32 @@ const openProjectModal = (trigger) => {
   const gradientA = trigger.dataset.gradientA || '#31403a';
   const gradientB = trigger.dataset.gradientB || '#8dc483';
   const accent = trigger.dataset.accent || '#e0bf89';
-  const previewImage = trigger.querySelector('[data-generated-image]');
 
   modalTitle.textContent = title;
   modalDescription.textContent = description;
-  applyMediaAspect(aspect);
+  setAspect(aspect);
+  modalCounter.textContent = `${currentIndex + 1} / ${items.length}`;
 
   if (type === 'video') {
     modalImage.hidden = true;
     modalVideo.hidden = false;
-    modalVideo.poster = previewImage?.src || buildSvgDataUri({
+    modalVideo.poster = svgPreview({
       title: previewTitle,
       subtitle: previewSubtitle,
       gradientA,
       gradientB,
       accent,
+      kind: 'video',
     });
-    modalVideo.src = trigger.dataset.mediaSrc || '';
-    modalVideo.load();
-
+    const src = trigger.dataset.mediaSrc || '';
+    if (modalVideo.src !== new URL(src, document.baseURI).href) {
+      modalVideo.src = src;
+      modalVideo.load();
+    }
     modalVideo.onloadedmetadata = () => {
       const width = modalVideo.videoWidth || 16;
       const height = modalVideo.videoHeight || 9;
-      applyMediaAspect(`${width} / ${height}`);
+      setAspect(`${width} / ${height}`);
     };
   } else {
     modalVideo.pause();
@@ -200,44 +221,91 @@ const openProjectModal = (trigger) => {
     modalVideo.load();
     modalVideo.hidden = true;
     modalImage.hidden = false;
-    modalImage.src = trigger.dataset.mediaSrc || previewImage?.src || buildSvgDataUri({
+    modalImage.alt = title;
+    modalImage.src = trigger.dataset.mediaSrc || svgPreview({
       title: previewTitle,
       subtitle: previewSubtitle,
       gradientA,
       gradientB,
       accent,
+      kind: 'image',
     });
-    modalImage.alt = title;
   }
+};
 
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
+const openModal = (trigger) => {
+  currentGroup = trigger.dataset.galleryGroup || 'default';
+  currentIndex = Number(trigger.dataset.galleryIndex || 0);
+  renderModal();
+  modal?.classList.add('is-open');
+  modal?.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
   modalClose?.focus();
 };
 
-const closeProjectModal = () => {
-  if (!modal || !modalVideo) return;
+const closeModal = () => {
+  if (!modal) return;
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
-  modalVideo.pause();
+  if (modalVideo) modalVideo.pause();
 };
 
-mediaTriggers.forEach((trigger) => {
-  trigger.addEventListener('click', () => openProjectModal(trigger));
+const goPrev = () => {
+  const items = getCurrentItems();
+  if (!items.length) return;
+  currentIndex = (currentIndex - 1 + items.length) % items.length;
+  renderModal();
+};
+
+const goNext = () => {
+  const items = getCurrentItems();
+  if (!items.length) return;
+  currentIndex = (currentIndex + 1) % items.length;
+  renderModal();
+};
+
+triggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => openModal(trigger));
   trigger.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      openProjectModal(trigger);
+      openModal(trigger);
     }
   });
 });
 
-modalClose?.addEventListener('click', closeProjectModal);
+modalClose?.addEventListener('click', closeModal);
+modalPrev?.addEventListener('click', goPrev);
+modalNext?.addEventListener('click', goNext);
 modal?.addEventListener('click', (event) => {
-  if (event.target === modal) closeProjectModal();
+  if (event.target === modal) closeModal();
 });
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeProjectModal();
+  if (!modal?.classList.contains('is-open')) return;
+  if (event.key === 'Escape') closeModal();
+  if (event.key === 'ArrowLeft') goPrev();
+  if (event.key === 'ArrowRight') goNext();
 });
+
+const swipeTarget = modalMedia;
+if (swipeTarget) {
+  swipeTarget.addEventListener('pointerdown', (event) => {
+    touchStartX = event.clientX;
+    touchStartY = event.clientY;
+  });
+  swipeTarget.addEventListener('pointerup', (event) => {
+    if (touchStartX === null || touchStartY === null) return;
+    const dx = event.clientX - touchStartX;
+    const dy = event.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  });
+  swipeTarget.addEventListener('pointercancel', () => {
+    touchStartX = null;
+    touchStartY = null;
+  });
+}

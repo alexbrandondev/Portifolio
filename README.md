@@ -8,14 +8,10 @@ Arquivos:
 - fotos.html
 - style.css
 - script.js
+- assets/alex-profile.png
 
-Recursos implementados:
-- Página separada para projetos
-- Páginas individuais para vídeos, design e fotos
-- Vídeos com abertura em modal e player HTML5
-- Design e fotos com visualização ampliada
+Observações:
+- Vídeos usam caminhos em assets/videos/video-01.mp4 até video-06.mp4
 - Prévias em 4:5
-- Mobile com hero reorganizado e galerias adaptadas
-- Prévias dos projetos com rolagem lateral sem barra visível
-- Páginas individuais em blocos de 3 no mobile
-- Foto principal com enquadramento mais preenchido no desktop
+- Modal com swipe lateral para avançar e voltar
+- Mobile com bloco principal reorganizado e rolagem lateral sem barra visível nas vitrines do projeto
