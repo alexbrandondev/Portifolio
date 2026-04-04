@@ -241,8 +241,10 @@ button,input,textarea{font:inherit}
   .gallery-grid,.media-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
   .preview-strip{gap:14px}
   .scroll-track.scrollable{grid-auto-columns:calc((100% - 24px) / 3);padding-bottom:0}
-  .scroll-track.scrollable .preview-meta p{display:none}
-  .scroll-track.scrollable .preview-meta .eyebrow{color:#fff;font-size:.68rem;letter-spacing:.08em}
+  .scroll-track.scrollable .preview-meta p:not(.eyebrow),
+  .media-grid .preview-meta p:not(.eyebrow){display:none}
+  .scroll-track.scrollable .preview-meta .eyebrow,
+  .media-grid .preview-meta .eyebrow{color:#fff;font-size:.68rem;letter-spacing:.08em;margin-bottom:0}
   .scroll-track.scrollable .preview-visual{min-height:0}
   .gallery-modal__panel{grid-template-columns:1fr}
   .gallery-modal__content{padding:18px}
@@ -255,4 +257,68 @@ button,input,textarea{font:inherit}
   .section-toolbar{gap:12px}
   .section-toolbar .btn{min-height:46px}
   .page-hero-actions .btn{min-height:48px}
+}
+
+/* STRICT 4:5 PREVIEW OVERRIDES */
+.preview-visual,
+.video-frame,
+.design-preview,
+.photo-preview,
+.project-thumb,
+.insight-media {
+  aspect-ratio: 4 / 5 !important;
+}
+
+.preview-visual img,
+.video-frame img,
+.design-preview img,
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .scroll-track.scrollable {
+    grid-auto-flow: column !important;
+    grid-auto-columns: calc((100% - 24px) / 3) !important;
+    grid-template-columns: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .scroll-track.scrollable {
+    grid-auto-columns: calc((100% - 24px) / 3) !important;
+  }
+}
+
+/* ==========================================================================
+   CORREÇÕES DE LAYOUT (FOTO DE PERFIL E PRÉVIAS 4:5)
+   ========================================================================== */
+
+/* Problema 3: Força a foto de perfil a encaixar perfeitamente na moldura */
+.intro-avatar img,
+.profile-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* O cover preenche todo o espaço sem distorcer o rosto */
+    object-position: center !important;
+}
+
+/* Problemas 1 e 2: Padroniza os containers das prévias para a proporção 4:5 (Desktop e Mobile) */
+.project-thumb,
+.preview-visual {
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    overflow: hidden !important;
+    display: block !important;
+}
+
+/* Garante que as imagens dentro das prévias preencham o 4:5 sem achatamento */
+.project-thumb img,
+.preview-visual img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
 }
