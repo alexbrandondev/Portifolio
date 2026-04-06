@@ -1,4 +1,5 @@
 
+/* --- BASE & VARIABLES --- */
 :root {
   --bg: #0c0f0d;
   --bg-soft: #111613;
@@ -35,6 +36,7 @@ button,input,textarea{font:inherit}
 .section-heading-wrap{margin-bottom:22px;display:flex;align-items:end;justify-content:space-between;gap:14px}
 .section-title{margin:0;font-size:clamp(2rem, 4vw, 4.25rem);line-height:.96;letter-spacing:-.04em;text-transform:uppercase}
 .section-title.left{text-transform:none;font-size:clamp(1.8rem, 3.5vw, 3rem);line-height:1}
+/* --- COMPONENTS --- */
 .card{position:relative;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01)), var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0));pointer-events:none}
 .card>*{position:relative;z-index:1}
@@ -44,7 +46,7 @@ button,input,textarea{font:inherit}
 .btn-primary:hover{background:#92c494}
 .btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line-strong);color:var(--text)}
 .btn-ghost:hover{background:rgba(255,255,255,.06)}
-.cursor-glow{position:fixed;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle, rgba(123,181,125,.16), rgba(123,181,125,0) 66%);filter:blur(12px);transform:translate(-50%, -50%);z-index:0;opacity:.8}
+.cursor-glow{position:fixed;top:0;left:0;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle, rgba(123,181,125,.16), rgba(123,181,125,0) 66%);filter:blur(12px);transform:translate(-50%, -50%);z-index:0;opacity:.8}
 .site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(12,15,13,.72);border-bottom:1px solid rgba(255,255,255,.04)}
 .header-inner{min-height:86px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
 .brand,.footer-brand{display:inline-flex;align-items:center;gap:12px}
@@ -58,14 +60,13 @@ button,input,textarea{font:inherit}
 .menu-toggle span{display:block;width:26px;height:2px;margin:5px auto;background:#fff;transition:transform var(--transition), opacity var(--transition)}
 .hero{padding-top:44px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:stretch}
-.intro-card{padding:42px;display:grid;grid-template-columns:240px 1fr;gap:34px;min-height:380px;align-items:center}
+.intro-card{padding:42px;display:grid;grid-template-columns:240px 1fr;gap:34px;min-height:380px;align-items:center;grid-row:span 3}
 .intro-avatar{border-radius:30px 0 30px 0;overflow:hidden;background:linear-gradient(110deg, #2d4631 0%, #9fcb8e 50%, #e0bf89 100%);min-height:320px}
-.intro-avatar img,.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transform:scale(1.18)}
+.intro-avatar img,.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .intro-copy h1{margin:0 0 14px;font-size:clamp(2.2rem, 5vw, 4rem);line-height:.95;letter-spacing:-.045em}
 .intro-copy .muted{max-width:42ch}
 .intro-actions{display:flex;flex-wrap:nowrap;gap:12px;margin-top:24px;align-items:center}.intro-actions .btn{flex:0 0 auto}
 .mobile-hero-actions{display:none}
-.hero-stack{display:grid;gap:24px;align-content:start}
 .marquee-card{padding:18px 22px}
 .marquee{overflow:hidden;white-space:nowrap}
 .marquee-track{display:inline-flex;align-items:center;gap:28px;min-width:max-content;animation:marquee 24s linear infinite}
@@ -171,10 +172,11 @@ button,input,textarea{font:inherit}
 .project-modal{position:fixed;inset:0;background:rgba(3,5,4,.84);backdrop-filter:blur(14px);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity var(--transition);z-index:50}
 .project-modal.is-open{opacity:1;pointer-events:auto}
 .gallery-modal__panel{width:min(980px, calc(100vw - 36px));background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)), var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
-.gallery-modal__media{--modal-media-aspect:4 / 5;aspect-ratio:var(--modal-media-aspect);background:#09100c;overflow:hidden;position:relative;touch-action:pan-y}
-.gallery-modal__media.is-portrait{width:min(100%, 540px);margin:auto}
+.gallery-modal__media{--modal-media-aspect:4 / 5;aspect-ratio:var(--modal-media-aspect);background:#09100c;overflow:hidden;position:relative;touch-action:pan-y;width:100%;height:auto}
 .gallery-modal__media img,.gallery-modal__media video{width:100%;height:100%;object-fit:contain;display:block;background:#050705;object-position:center}
-@media (min-width: 861px){.gallery-modal__panel{width:min(940px, calc(100vw - 40px))}.gallery-modal__content{padding:20px !important}}
+.gallery-modal__panel.is-portrait {grid-template-columns: 1fr}
+.gallery-modal__panel.is-portrait .gallery-modal__media {width: auto; height: 65vh; max-width: 100%; margin: auto;}
+@media (min-width: 861px){.gallery-modal__panel{width:min(940px, calc(100vw - 40px))}.gallery-modal__panel.is-portrait{width:min(540px, calc(100vw - 40px))}.gallery-modal__content{padding:20px !important}}
 .gallery-modal__content{padding:24px;display:grid;align-content:start;gap:16px}
 .gallery-modal__header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .gallery-modal__close,.gallery-modal__nav{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;width:42px;height:42px;border-radius:14px;cursor:pointer}
@@ -184,7 +186,6 @@ button,input,textarea{font:inherit}
 .scroll-hint{display:none}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
-.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
 @media (max-width: 1100px){
   .hero-grid,.services-layout,.credentials-grid,.contact-grid,.analysis-grid,.projects-grid,.insights-grid,.page-hero-grid{grid-template-columns:1fr 1fr}
@@ -204,7 +205,7 @@ button,input,textarea{font:inherit}
   .menu-toggle.is-open span:nth-child(2){opacity:0}
   .menu-toggle.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .hero-grid,.analysis-grid,.projects-grid,.services-layout,.services-content,.credentials-grid,.insights-grid,.contact-grid,.field-row,.page-hero-grid{grid-template-columns:1fr}
-  .intro-card{grid-template-columns:1fr;padding:28px}
+  .intro-card{grid-template-columns:1fr;padding:28px;grid-row:auto}
   .intro-avatar{max-width:280px;min-height:unset;aspect-ratio:4 / 5}
   .services-sidebar,.service-box,.profile-card,.stats-card,.contact-box,.contact-info-card,.social-card,.analysis-card,.timeline-block,.page-hero-copy,.page-hero-aside{padding:24px}
   .section{padding:28px 0}
@@ -213,6 +214,7 @@ button,input,textarea{font:inherit}
   .scroll-track.scrollable{grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 3);grid-template-columns:none;overflow-x:auto}
   .scroll-track.scrollable > *{min-width:0}
   .preview-visual,.video-frame,.design-preview,.photo-preview{aspect-ratio:4 / 5}
+  .gallery-modal__panel.is-portrait .gallery-modal__media {width: 100%; height: auto; max-height: 75vh;}
 }
 @media (max-width: 560px){
   .header-inner{min-height:66px}
@@ -223,16 +225,16 @@ button,input,textarea{font:inherit}
   .cursor-glow{display:none}
   .footer-inner{flex-direction:column;align-items:flex-start}
   .hero{padding-top:18px}
-  .hero-grid{grid-template-columns:1.08fr .92fr;gap:12px}
-  .intro-card{padding:16px;gap:14px}
-  .intro-avatar{max-width:none;width:100%;aspect-ratio:4 / 5}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:12px;align-items:stretch}
+  .intro-card{padding:16px;gap:12px;grid-row:span 2;align-content:start}
+  .intro-avatar{max-width:none;width:100%;aspect-ratio:1 / 1;border-radius:20px}
   .intro-avatar img,.profile-photo img{object-position:center 15%;transform:scale(1.26)}
   .intro-copy .muted{display:none}
   .intro-actions{display:none}
   .small-feature{min-height:unset;padding:16px}
   .small-feature h2{font-size:1.28rem}
   .feature-copy{max-width:none}
-  .marquee-card{padding:12px 14px}
+  .marquee-card{padding:12px 14px;grid-column:1 / -1;margin-top:-4px}
   .marquee-track span{font-size:.72rem}
   .mobile-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
   .mobile-hero-actions .btn{min-height:56px;font-size:1rem;padding:0 14px}
@@ -259,67 +261,100 @@ button,input,textarea{font:inherit}
   .section-toolbar .btn{min-height:46px}
   .page-hero-actions .btn{min-height:48px}
 }
-
-/* STRICT 4:5 PREVIEW OVERRIDES */
-.preview-visual,
-.video-frame,
-.design-preview,
-.photo-preview,
-.project-thumb,
-.insight-media {
+/* --- PRÉVIAS EM 4:5 ABSOLUTO --- */
+.preview-visual, .video-frame, .design-preview, .photo-preview, .project-thumb, .insight-media, .intro-avatar {
   aspect-ratio: 4 / 5 !important;
+  display: block !important;
+}
+.preview-visual img, .video-frame img, .design-preview img, .photo-preview img, .intro-avatar img, .profile-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
 }
 
-.preview-visual img,
-.video-frame img,
-.design-preview img,
-.photo-preview img {
-  width: 100%;
+/* --- PLAY DE VÍDEO CUSTOMIZADO --- */
+.video-controls-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 10;
+  background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 25%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-modal__media:hover .video-controls-overlay,
+.video-controls-overlay.is-active,
+.video-controls-overlay:focus-within {
+  opacity: 1;
+}
+.video-play-pause {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(10,14,11,.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.15);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: transform 0.2s, background 0.2s;
+}
+.video-play-pause:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(10,14,11,.65);
+}
+.video-play-pause::after {
+  content: "►";
+  font-size: 24px;
+  margin-left: 4px;
+}
+.video-play-pause.is-playing {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-play-pause.is-playing::after {
+  content: "▐▐";
+  font-size: 18px;
+  margin-left: 0;
+  letter-spacing: 2px;
+}
+.video-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,.2);
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.video-progress-fill {
   height: 100%;
-  object-fit: cover;
+  background: var(--primary);
+  width: 0%;
+  pointer-events: none;
+  transition: width 0.1s linear;
 }
 
-@media (max-width: 860px) {
-  .scroll-track.scrollable {
-    grid-auto-flow: column !important;
-    grid-auto-columns: calc((100% - 24px) / 3) !important;
-    grid-template-columns: none !important;
-  }
+
+/* --- HIDE NATIVE SAFARI CONTROLS --- */
+video::-webkit-media-controls, video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-play-button { 
+  display: none !important; 
+  opacity: 0 !important; 
+  -webkit-appearance: none; 
 }
 
-@media (max-width: 560px) {
-  .scroll-track.scrollable {
-    grid-auto-columns: calc((100% - 24px) / 3) !important;
-  }
-}
-
-/* ==========================================================================
-   CORREÇÕES DE LAYOUT (FOTO DE PERFIL E PRÉVIAS 4:5)
-   ========================================================================== */
-
-/* Problema 3: Força a foto de perfil a encaixar perfeitamente na moldura */
-.intro-avatar img,
-.profile-photo img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important; /* O cover preenche todo o espaço sem distorcer o rosto */
-    object-position: center !important;
-}
-
-/* Problemas 1 e 2: Padroniza os containers das prévias para a proporção 4:5 (Desktop e Mobile) */
-.project-thumb,
-.preview-visual {
-    width: 100% !important;
-    aspect-ratio: 4 / 5 !important;
-    overflow: hidden !important;
-    display: block !important;
-}
-
-/* Garante que as imagens dentro das prévias preencham o 4:5 sem achatamento */
-.project-thumb img,
-.preview-visual img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-}

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Álex Brandon — Projetos" />
+  <meta name="description" content="Portfólio de Álex Brandon: Videomaker, Fotógrafo documental e de eventos institucionais, mesclando comunicação visual e tecnologia. Atendimento em Petrolina-PE e região." />
   <title>Álex Brandon — Projetos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
           <p>As prévias estão prontas em 4:5. No mobile, os blocos de projetos deslizam lateralmente sem mostrar barra de rolagem, e a visualização ampliada permite avançar e voltar com o dedo.</p>
           <div class="page-hero-actions"><a class="btn btn-primary" href="videos.html">Vídeos</a><a class="btn btn-ghost" href="design.html">Design</a><a class="btn btn-ghost" href="fotos.html">Fotos</a></div>
         </article>
-        <article class="card page-hero-aside reveal delay-1"><p class="eyebrow">ADAPTÁVEL</p><h2 class="section-title left">Tudo preparado para toque, modal e navegação rápida.</h2><p class="muted" style="margin-top: 16px;">Clique em qualquer prévia para abrir a visualização ampliada e usar o swipe dentro do conjunto.</p></article>
+        <article class="card page-hero-aside reveal"><p class="eyebrow">ADAPTÁVEL</p><h2 class="section-title left">Tudo preparado para toque, modal e navegação rápida.</h2><p class="muted" style="margin-top: 16px;">Clique em qualquer prévia para abrir a visualização ampliada e usar o swipe dentro do conjunto.</p></article>
       </div>
     </section>
     
@@ -262,7 +262,11 @@
         <button class="gallery-modal__nav gallery-modal__next" type="button" data-gallery-modal-next aria-label="Próximo">›</button>
         <span class="gallery-modal__counter" data-gallery-modal-counter>1 / 1</span>
         <img data-gallery-modal-image alt="" />
-        <video data-gallery-modal-video controls playsinline preload="metadata" hidden></video>
+        <video data-gallery-modal-video playsinline preload="metadata" hidden></video>
+        <div class="video-controls-overlay" data-gallery-video-controls hidden>
+          <button class="video-play-pause" type="button" aria-label="Play/Pause"></button>
+          <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+        </div>
       </div>
       <div class="gallery-modal__content">
         <div class="gallery-modal__header">
