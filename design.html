@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Álex Brandon — Design" />
+  <meta name="description" content="Portfólio de Álex Brandon: Videomaker, Fotógrafo documental e de eventos institucionais, mesclando comunicação visual e tecnologia. Atendimento em Petrolina-PE e região." />
   <title>Álex Brandon — Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
           <p>Peças preparadas para abrir ampliadas com toque, clique e navegação por swipe.</p>
           <div class="page-hero-actions"><a class="btn btn-primary" href="design.html">Ver todos</a><a class="btn btn-ghost" href="projetos.html">Voltar aos projetos</a></div>
         </article>
-        <article class="card page-hero-aside reveal delay-1"><p class="eyebrow">MOBILE</p><h2 class="section-title left">Em blocos de 3 na tela pequena, sem virar slide.</h2><p class="muted" style="margin-top: 16px;">A visualização ampliada continua com swipe entre as 6 prévias desta página.</p></article>
+        <article class="card page-hero-aside reveal"><p class="eyebrow">MOBILE</p><h2 class="section-title left">Em blocos de 3 na tela pequena, sem virar slide.</h2><p class="muted" style="margin-top: 16px;">A visualização ampliada continua com swipe entre as 6 prévias desta página.</p></article>
       </div>
     </section>
     <section class="section"><div class="container"><div class="media-grid">
@@ -78,7 +78,11 @@
         <button class="gallery-modal__nav gallery-modal__next" type="button" data-gallery-modal-next aria-label="Próximo">›</button>
         <span class="gallery-modal__counter" data-gallery-modal-counter>1 / 1</span>
         <img data-gallery-modal-image alt="" />
-        <video data-gallery-modal-video controls playsinline preload="metadata" hidden></video>
+        <video data-gallery-modal-video playsinline preload="metadata" hidden></video>
+        <div class="video-controls-overlay" data-gallery-video-controls hidden>
+          <button class="video-play-pause" type="button" aria-label="Play/Pause"></button>
+          <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+        </div>
       </div>
       <div class="gallery-modal__content">
         <div class="gallery-modal__header">
